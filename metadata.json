@@ -1,0 +1,6 @@
+{
+  "name": "Avtoraqam Auksion — Elektron Avtomobil Raqamlari Savdosi",
+  "description": "O'zbekiston davlat avtoraqamlarini elektron auksion orqali tanlash, stavka qo'yish va yutib olish platformasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
