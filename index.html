@@ -4,9 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Avtoraqam Auksion — Elektron Avtomobil Raqamlari Savdosi</title>
-    <meta name="description" content="O'zbekiston davlat avtoraqamlarini elektron auksion orqali tanlash, stavka qo'yish va yutib olish platformasi." />
-    <meta property="og:title" content="Avtoraqam Auksion — Elektron Avtomobil Raqamlari Savdosi" />
-    <meta property="og:description" content="O'zbekiston davlat avtoraqamlarini elektron auksion orqali tanlash, stavka qo'yish va yutib olish platformasi." />
+    <meta
+      name="description"
+      content="O'zbekiston davlat avtoraqamlarini elektron auksion orqali tanlash, stavka qo'yish va yutib olish platformasi."
+    />
+    <meta
+      property="og:title"
+      content="Avtoraqam Auksion — Elektron Avtomobil Raqamlari Savdosi"
+    />
+    <meta
+      property="og:description"
+      content="O'zbekiston davlat avtoraqamlarini elektron auksion orqali tanlash, stavka qo'yish va yutib olish platformasi."
+    />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,9 +24,456 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body class="bg-[#F8F9FA] text-slate-900 antialiased selection:bg-[#0F4C81] selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body id="top">
+    <!-- Top Bar (3-zone contract) -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-wordmark">Avtoraqam Auksion</a>
+
+        <nav class="main-nav" aria-label="Asosiy navigatsiya">
+          <a href="#auksion" class="nav-link">Auksion lotlari</a>
+          <a href="#tanlash" class="nav-link">Raqam tanlash</a>
+          <a href="#yutilganlar" class="nav-link" id="nav-won-link">Yutilganlar</a>
+          <a href="#qoidalar" class="nav-link">Qoidalar</a>
+        </nav>
+
+        <div class="header-action">
+          <button type="button" class="btn btn-primary" id="header-select-btn">
+            Raqam tanlash
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">O‘zbekiston Respublikasi Avtoraqam Savdosi</p>
+              <h1 class="hero-title">
+                Davlat avtoraqamlarini elektron auksionda yutib oling
+              </h1>
+              <p class="hero-subtitle">
+                Oltin, kumush va ko‘zguli avtoraqamlarni hududlar kesimida tanlang,
+                real vaqt rejimida stavka qo‘ying yoki o‘z kombinatsiyangizni yig‘ing.
+                Har bir tanlangan va yutilgan raqam avtomatik tarzda Telegram
+                botingizga yuboriladi.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#auksion" class="btn btn-primary btn-lg">
+                  Faol lotlarni ko‘rish
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-outline btn-lg"
+                  id="hero-select-btn"
+                >
+                  O‘z raqamimni tanlash
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <img
+                src="/src/assets/images/hero_luxury_sedan_1796705275810.jpg"
+                alt="Zamonaviy avtosalondagi qora biznes-klass avtomobil"
+                referrerpolicy="no-referrer"
+                class="hero-image"
+              />
+              <div class="hero-scrim" aria-hidden="true"></div>
+              <div class="hero-overlay-content">
+                <div id="hero-featured-plate" class="hero-plate-slot"></div>
+                <div class="hero-featured-meta" id="hero-featured-meta">
+                  <p class="hero-meta-label">Top lot · Toshkent shahri</p>
+                  <p class="hero-meta-price tabular-nums">52 000 000 so'm</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-column Summary Strip -->
+          <div class="kpi-strip">
+            <div class="kpi-item">
+              <p class="kpi-label">Faol auksion lotlari</p>
+              <p class="kpi-value tabular-nums" id="kpi-active-count">12 ta lot</p>
+            </div>
+            <div class="kpi-item">
+              <p class="kpi-label">Qamrov hududlari</p>
+              <p class="kpi-value tabular-nums">14 ta hudud</p>
+            </div>
+            <div class="kpi-item">
+              <p class="kpi-label">Yutilgan va tanlangan</p>
+              <p class="kpi-value tabular-nums" id="kpi-won-count">0 ta</p>
+            </div>
+            <div class="kpi-item">
+              <p class="kpi-label">Telegram integratsiya</p>
+              <p class="kpi-value kpi-accent">Tezkor xabar</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Active Auction Catalog -->
+      <section id="auksion" class="catalog-section">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-title">Faol elektron auksion lotlari</h2>
+              <p class="section-desc">
+                Istalgan avtoraqamni tanlab stavka qo‘ying yoki muddatdan oldin
+                yutib oling.
+              </p>
+            </div>
+
+            <div class="catalog-controls">
+              <div class="search-box">
+                <svg
+                  class="search-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input
+                  type="text"
+                  id="search-input"
+                  class="input-control input-search"
+                  placeholder="Raqam qidirish (777, AAA)..."
+                  aria-label="Avtoraqam qidirish"
+                />
+              </div>
+
+              <select
+                id="region-filter"
+                class="input-control select-region"
+                aria-label="Hudud bo'yicha saralash"
+              >
+                <option value="all">Barcha hududlar</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="category-tabs" id="category-tabs" role="tablist">
+            <button type="button" class="tab-btn is-active" data-tab="all">
+              Barchasi
+            </button>
+            <button type="button" class="tab-btn" data-tab="oltin">
+              Oltin toifa
+            </button>
+            <button type="button" class="tab-btn" data-tab="kumush">
+              Kumush toifa
+            </button>
+            <button type="button" class="tab-btn" data-tab="kozguli">
+              Ko'zguli
+            </button>
+            <button type="button" class="tab-btn" data-tab="ketma-ket">
+              Ketma-ket
+            </button>
+            <button type="button" class="tab-btn" data-tab="won" id="tab-won-btn">
+              Yutilganlar (0)
+            </button>
+          </div>
+
+          <div id="lots-grid" class="lots-grid"></div>
+        </div>
+      </section>
+
+      <!-- Section 2: Custom Plate Builder -->
+      <section id="tanlash" class="configurator-section">
+        <div class="container">
+          <div class="configurator-intro">
+            <p class="eyebrow">Maxsus buyurtma konstruktori</p>
+            <h2 class="section-title">
+              O‘zingiz istagan avtoraqamni yig‘ing va Telegramga yuboring
+            </h2>
+            <p class="section-desc">
+              Hudud kodi, harf va raqamlar kombinatsiyasini tanlang. Tanlangan
+              raqam darhol auksion operatorining Telegram botiga yetkaziladi.
+            </p>
+          </div>
+
+          <div class="configurator-grid">
+            <!-- Left Preview Column -->
+            <div class="preview-panel">
+              <div>
+                <div class="preview-header">
+                  <span id="custom-preview-region-label">
+                    Jonli ko‘rinish · Toshkent shahri
+                  </span>
+                  <span id="custom-preview-type-label" class="preview-type-label">
+                    Jismoniy
+                  </span>
+                </div>
+
+                <div class="preview-plate-stage" id="custom-plate-preview"></div>
+
+                <div class="presets-block">
+                  <p class="presets-label">Mashhur raqam kombinatsiyalari:</p>
+                  <div class="presets-row" id="digit-presets">
+                    <button type="button" class="preset-btn is-active" data-preset="777">777</button>
+                    <button type="button" class="preset-btn" data-preset="001">001</button>
+                    <button type="button" class="preset-btn" data-preset="707">707</button>
+                    <button type="button" class="preset-btn" data-preset="555">555</button>
+                    <button type="button" class="preset-btn" data-preset="007">007</button>
+                    <button type="button" class="preset-btn" data-preset="888">888</button>
+                    <button type="button" class="preset-btn" data-preset="100">100</button>
+                    <button type="button" class="preset-btn" data-preset="123">123</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="preview-footer">
+                <div>
+                  <p class="kpi-label" id="custom-tier-label">
+                    Oltin toifa (uch bir xil raqam)
+                  </p>
+                  <p class="estimate-price tabular-nums" id="custom-estimate-price">
+                    50 400 000 so'm
+                  </p>
+                </div>
+                <div class="craft-thumb">
+                  <img
+                    src="/src/assets/images/showroom_plate_craft_1796705275640.jpg"
+                    alt="Avtomobil metall detallari"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Form Column -->
+            <form id="custom-plate-form" class="form-panel" novalidate>
+              <div class="form-fields">
+                <div class="segmented-two" role="group" aria-label="Shaxs toifasi">
+                  <button
+                    type="button"
+                    class="seg-btn is-active"
+                    data-person-type="jismoniy"
+                  >
+                    Jismoniy shaxs (A 777 AA)
+                  </button>
+                  <button
+                    type="button"
+                    class="seg-btn"
+                    data-person-type="yuridik"
+                  >
+                    Yuridik shaxs (777 AAA)
+                  </button>
+                </div>
+
+                <div class="plate-inputs-grid" id="plate-inputs-grid">
+                  <div class="field-group">
+                    <label for="custom-region" class="field-label">Hudud</label>
+                    <select id="custom-region" class="input-control"></select>
+                  </div>
+
+                  <div class="field-group" id="first-letter-group">
+                    <label for="custom-first-letter" class="field-label">Bosh harf</label>
+                    <input
+                      id="custom-first-letter"
+                      type="text"
+                      maxlength="1"
+                      value="A"
+                      class="input-control input-plate-char"
+                    />
+                  </div>
+
+                  <div class="field-group" id="digits-group">
+                    <label for="custom-digits" class="field-label">3 ta raqam</label>
+                    <input
+                      id="custom-digits"
+                      type="text"
+                      inputmode="numeric"
+                      maxlength="3"
+                      value="777"
+                      class="input-control input-plate-digits tabular-nums"
+                    />
+                  </div>
+
+                  <div class="field-group">
+                    <label for="custom-tail-letters" class="field-label" id="tail-letters-label">
+                      2 ta harf
+                    </label>
+                    <input
+                      id="custom-tail-letters"
+                      type="text"
+                      maxlength="2"
+                      value="AA"
+                      class="input-control input-plate-char"
+                    />
+                  </div>
+                </div>
+
+                <div class="two-col-fields">
+                  <div class="field-group">
+                    <label for="custom-fullname" class="field-label">
+                      Ism va familiyangiz
+                    </label>
+                    <input
+                      id="custom-fullname"
+                      type="text"
+                      required
+                      placeholder="Masalan: Jasur Alimov"
+                      class="input-control"
+                    />
+                  </div>
+                  <div class="field-group">
+                    <label for="custom-phone" class="field-label">
+                      Telefon raqamingiz
+                    </label>
+                    <input
+                      id="custom-phone"
+                      type="tel"
+                      required
+                      placeholder="+998 90 123 45 67"
+                      class="input-control"
+                    />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="custom-note" class="field-label">
+                    Qo‘shimcha izoh (ixtiyoriy)
+                  </label>
+                  <input
+                    id="custom-note"
+                    type="text"
+                    maxlength="200"
+                    placeholder="Masalan: Tezroq rasmiylashtirish kerak"
+                    class="input-control"
+                  />
+                </div>
+
+                <div id="custom-form-feedback" class="feedback-box is-hidden"></div>
+              </div>
+
+              <button
+                type="submit"
+                id="custom-submit-btn"
+                class="btn btn-primary btn-block"
+              >
+                Raqamni tanlash va Telegramga yuborish
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Won Plates & Auction Rules -->
+      <section id="yutilganlar" class="registry-section">
+        <div class="container">
+          <div class="registry-header">
+            <div>
+              <h2 class="section-title">Yutilgan va tanlangan raqamlar reestri</h2>
+              <p class="section-desc">
+                Auksionda g‘olib chiqilgan lotlar va maxsus buyurtma qilingan
+                raqamlar ro‘yxati.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="reset-demo-btn"
+              class="btn btn-outline btn-sm is-hidden"
+            >
+              Lotlarni qayta boshlash
+            </button>
+          </div>
+
+          <div id="won-registry"></div>
+
+          <div id="qoidalar" class="rules-grid">
+            <div class="rule-item">
+              <h3 class="rule-title">01. Avtoraqamni tanlash</h3>
+              <p class="rule-desc">
+                Faol lotlar orasidan o‘zingizga mos raqamni toping yoki maxsus
+                konstruktor orqali hudud, harf va 3 ta raqamni o‘zingiz yig‘ing.
+              </p>
+            </div>
+            <div class="rule-item">
+              <h3 class="rule-title">02. Stavka va yutib olish</h3>
+              <p class="rule-desc">
+                Minimal qadam bilan narx taklif qiling yoki muddatdan oldin sotib
+                olish tugmasi orqali raqamni darhol o‘z nomingizga yutib oling.
+              </p>
+            </div>
+            <div class="rule-item">
+              <h3 class="rule-title">03. Telegramga avtomatik uzatish</h3>
+              <p class="rule-desc">
+                Har bir stavka, yutilgan lot va maxsus tanlangan raqam darhol
+                Telegram bot va kanalingizga to‘liq ma’lumot bilan yuboriladi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© <span id="footer-year"></span> Avtoraqam Auksion. Barcha huquqlar himoyalangan.</span>
+        <div class="footer-links">
+          <a href="#auksion">Lotlar</a>
+          <a href="#tanlash">Konstruktor</a>
+          <a href="#yutilganlar">Reestr</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bidding & Winning Modal -->
+    <div
+      id="lot-modal"
+      class="modal-backdrop is-hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <h3 id="modal-title" class="modal-title"></h3>
+            <p id="modal-subtitle" class="modal-subtitle"></p>
+          </div>
+          <button
+            type="button"
+            id="modal-close-btn"
+            class="modal-close-btn"
+            aria-label="Yopish"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="modal-plate-stage">
+          <div id="modal-plate-container" class="modal-plate-wrap"></div>
+          <div class="modal-metrics">
+            <div>
+              <p class="kpi-label">Joriy narx</p>
+              <p id="modal-current-bid" class="modal-metric-val tabular-nums"></p>
+            </div>
+            <div>
+              <p class="kpi-label">Minimal qadam</p>
+              <p id="modal-step-val" class="modal-metric-val tabular-nums"></p>
+            </div>
+            <div>
+              <p class="kpi-label" id="modal-timer-label">Qolgan vaqt</p>
+              <p id="modal-timer-val" class="modal-metric-val modal-timer tabular-nums"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
   </body>
 </html>
